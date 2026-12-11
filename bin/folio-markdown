@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+from pathlib import Path
+import sys
+
+if '--version' in sys.argv[1:]:
+    print('folio-markdown 1.0.0')
+    sys.exit(0)
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'app'))
+try:
+    from main import run
+except (ImportError, ValueError) as error:
+    sys.exit(f'Folio requires Python 3, GTK 3, GtkSource 300 and WebKitGTK 4.1.\n{error}\n'
+             'On Ubuntu 24.04: sudo apt install python3-gi gir1.2-gtk-3.0 '
+             'gir1.2-gtksource-300 gir1.2-webkit2-4.1')
+sys.exit(run())

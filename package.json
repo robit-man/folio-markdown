@@ -1,0 +1,43 @@
+{
+  "name": "folio-markdown",
+  "version": "1.0.0",
+  "description": "Native Linux Markdown editor with live preview, tables and offline Mermaid diagrams",
+  "bin": {
+    "folio-markdown": "bin/folio-markdown"
+  },
+  "os": [
+    "linux"
+  ],
+  "files": [
+    "bin",
+    "app/*.py",
+    "app/folio-markdown.svg",
+    "app/preview",
+    "examples/what-we-built.md",
+    "packaging/local.folio.MarkdownEditor.desktop",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robit-man/folio-markdown.git"
+  },
+  "homepage": "https://github.com/robit-man/folio-markdown#readme",
+  "keywords": [
+    "markdown",
+    "desktop",
+    "editor",
+    "mermaid",
+    "gtk"
+  ],
+  "scripts": {
+    "start": "./bin/folio-markdown",
+    "test": "make test",
+    "vendor": "node packaging/vendor.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/baskervville": "5.3.1",
+    "@fontsource/source-sans-3": "5.3.2",
+    "markdown-it": "14.3.3",
+    "mermaid": "11.17.2"
+  }
+}

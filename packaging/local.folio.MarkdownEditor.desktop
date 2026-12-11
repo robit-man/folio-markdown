@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Folio Markdown Editor
+GenericName=Markdown Editor
+Comment=Edit Markdown with a live preview and offline diagrams
+Exec=folio-markdown %F
+Icon=folio-markdown
+Terminal=false
+Categories=GTK;Utility;TextEditor;
+MimeType=text/markdown;text/x-markdown;text/plain;
+Keywords=Markdown;Mermaid;Editor;
+StartupNotify=true
+StartupWMClass=folio-markdown
