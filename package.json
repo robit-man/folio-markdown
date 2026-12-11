@@ -1,6 +1,6 @@
 {
   "name": "folio-markdown",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Native Linux Markdown editor with live preview, tables and offline Mermaid diagrams",
   "bin": {
     "folio-markdown": "bin/folio-markdown"
@@ -13,7 +13,7 @@
     "app/*.py",
     "app/folio-markdown.svg",
     "app/preview",
-    "examples/what-we-built.md",
+    "examples/markdown-sample.md",
     "packaging/local.folio.MarkdownEditor.desktop",
     "THIRD-PARTY-NOTICES.txt"
   ],

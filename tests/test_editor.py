@@ -98,23 +98,22 @@ class DesktopTest(unittest.TestCase):
             rows: a.querySelectorAll('tbody tr').length, columns: a.querySelectorAll('thead th').length,
             links: [...a.querySelectorAll('a')].map(link => link.getAttribute('href')),
             diagram: !!svg, labels: svg?.textContent, messages: svg?.querySelectorAll('.messageLine0, .messageLine1').length,
-            strong: a.querySelector('strong').textContent, inline: a.querySelector('a code').textContent,
+            strong: a.querySelector('strong').textContent, inline: a.querySelector('p code').textContent,
             outline: document.querySelectorAll('#outline a').length,
             end: a.lastElementChild.textContent, overflow: document.documentElement.scrollWidth > innerWidth
           }
         })()""")
-        self.assertEqual(data['title'], 'What we built')
+        self.assertEqual(data['title'], 'Markdown sample')
         self.assertEqual((data['sections'], data['ordered'], data['bullets']), (4, 3, 3))
-        self.assertEqual((data['rows'], data['columns'], data['outline']), (5, 2, 5))
-        self.assertEqual(len(data['links']), 22)
-        self.assertIn('/home/roko/Documents/Projects/Adjacent/esp-tty/node.ino:1465', data['links'])
-        self.assertEqual(data['strong'], 'same private 64-hex key')
-        self.assertEqual(data['inline'], 'robit/esp-tty-microvalidator')
+        self.assertEqual((data['rows'], data['columns'], data['outline']), (3, 2, 5))
+        self.assertEqual(data['links'], ['https://commonmark.org/help/'])
+        self.assertEqual(data['strong'], 'bold')
+        self.assertEqual(data['inline'], 'git status')
         self.assertTrue(data['diagram'])
-        self.assertEqual(data['messages'], 8)
-        for label in ('NOCLIP operator', "User's ESP32-C6", 'LittleFS', 'Signed storage receipt'):
+        self.assertEqual(data['messages'], 4)
+        for label in ('Writer', 'Editor', 'Reader', 'Publish the guide'):
             self.assertIn(label, data['labels'])
-        self.assertTrue(data['end'].endswith('hardware users control.'))
+        self.assertTrue(data['end'].endswith('for more examples.'))
         self.assertFalse(data['overflow'])
         self.assertFalse(any(uri.startswith(('http:', 'https:')) for uri in requests))
         doc.js("document.querySelector('figure button').click()")

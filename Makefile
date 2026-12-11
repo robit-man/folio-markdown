@@ -14,7 +14,7 @@ install:
 	install -m 755 bin/folio-markdown "$(LIB)/bin/"
 	install -m 644 app/*.py app/folio-markdown.svg "$(LIB)/app/"
 	cp -R app/preview "$(LIB)/app/"
-	install -m 644 examples/what-we-built.md "$(LIB)/examples/"
+	install -m 644 examples/markdown-sample.md "$(LIB)/examples/"
 	install -m 644 THIRD-PARTY-NOTICES.txt "$(LIB)/"
 	ln -sfn "../share/folio-markdown/bin/folio-markdown" "$(DESTDIR)$(PREFIX)/bin/folio-markdown"
 	install -Dm644 app/folio-markdown.svg "$(DATA)/icons/hicolor/scalable/apps/folio-markdown.svg"

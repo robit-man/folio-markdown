@@ -4,7 +4,7 @@ from document import Document, ROOT
 from storage import TextFile
 from gi.repository import WebKit2, Gtk, Gdk, GLib, Gio, Pango
 
-EXAMPLE = ROOT.parent / 'examples/what-we-built.md'
+EXAMPLE = ROOT.parent / 'examples/markdown-sample.md'
 MODES = ('Edit', 'Split', 'Read')
 
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 if '--version' in sys.argv[1:]:
-    print('folio-markdown 1.0.0')
+    print('folio-markdown 1.0.1')
     sys.exit(0)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'app'))
